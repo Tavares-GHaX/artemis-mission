@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programa Artemis</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Roboto', sans-serif;
+            color:white;
+
+            background:
+            radial-gradient(circle at bottom, #0b0f2b 0%, #020412 80%);
+
+            overflow-x:hidden;
+        }
+
+        /* FUNDO ESTRELADO */
+
+        body::before{
+
+            content:"";
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:100%;
+            height:100%;
+
+            background-image:
+            radial-gradient(white 1px, transparent 1px),
+            radial-gradient(white 1px, transparent 1px),
+            radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px);
+
+            background-size:
+            60px 60px,
+            120px 120px,
+            180px 180px;
+
+            opacity:0.3;
+
+            animation:starsMove 120s linear infinite;
+
+            z-index:-1;
+        }
+
+        @keyframes starsMove{
+
+            from{
+                transform:translateY(0);
+            }
+
+            to{
+                transform:translateY(-2000px);
+            }
+
+        }
+
+        /* HEADER */
+
+        header{
+
+            min-height:100vh;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+
+            text-align:center;
+
+            padding:40px;
+
+        }
+
+        header h1{
+
+            font-family:'Orbitron', sans-serif;
+
+            font-size:80px;
+
+            letter-spacing:6px;
+
+            background:
+            linear-gradient(
+            90deg,
+            #8ab4ff,
+            #d9b3ff,
+            #ffffff
+            );
+
+            -webkit-background-clip:text;
+
+            color:transparent;
+
+            margin-bottom:25px;
+
+            text-shadow:
+            0 0 20px rgba(138,180,255,0.5);
+
+        }
+
+        header p{
+
+            max-width:850px;
+
+            font-size:22px;
+
+            line-height:1.8;
+
+            opacity:0.9;
+
+        }
+
+        /* CONTAINER */
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            padding:40px 25px;
+        }
+
+        section{
+            margin-bottom:100px;
+        }
+
+        h2{
+
+            font-family:'Orbitron', sans-serif;
+
+            font-size:38px;
+
+            margin-bottom:30px;
+
+            border-left:5px solid #8ab4ff;
+
+            padding-left:15px;
+
+            color:#d7e3ff;
+
+        }
+
+        p{
+            font-size:18px;
+            line-height:1.9;
+            margin-bottom:20px;
+            opacity:0.92;
+        }
+
+        ul{
+            padding-left:25px;
+        }
+
+        li{
+            margin-bottom:12px;
+            font-size:18px;
+        }
+
+        /* IMAGENS */
+
+        .img-box{
+            margin:40px 0;
+        }
+
+        .img-box img{
+
+            width:100%;
+
+            max-width:750px;
+
+            border-radius:18px;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            box-shadow:
+            0 0 40px rgba(138,180,255,0.35);
+
+            display:block;
+
+            margin-left:50%;
+
+            transform:translateX(-50%);
+
+            transition:0.4s;
+
+        }
+
+        .img-box img:hover{
+
+            transform:translateX(-50%) scale(1.02);
+
+            box-shadow:
+            0 0 60px rgba(180,200,255,0.5);
+
+        }
+
+        /* IMAGENS PEQUENAS */
+
+        .pequena img{
+
+            max-width:350px;
+
+        }
+
+        /* CARDS */
+
+        .cards{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+
+            gap:30px;
+
+        }
+
+        .card{
+
+            background:
+            rgba(255,255,255,0.05);
+
+            backdrop-filter:blur(10px);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-radius:18px;
+
+            padding:30px;
+
+            transition:0.4s;
+
+        }
+
+        .card:hover{
+
+            transform:translateY(-10px);
+
+            box-shadow:
+            0 0 35px rgba(138,180,255,0.35);
+
+        }
+
+        .card h3{
+
+            font-family:'Orbitron', sans-serif;
+
+            margin-bottom:15px;
+
+            color:#b8ccff;
+
+        }
+
+        .card p{
+            font-size:16px;
+        }
+
+        /* FOOTER */
+
+        footer{
+
+            text-align:center;
+
+            padding:40px 20px;
+
+            border-top:
+            1px solid rgba(255,255,255,0.1);
+
+            opacity:0.7;
+
+        }
+
+        /* RESPONSIVO */
+
+        @media(max-width:768px){
+
+            header h1{
+                font-size:48px;
+            }
+
+            header p{
+                font-size:18px;
+            }
+
+            h2{
+                font-size:28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>PROGRAMA ARTEMIS</h1>
+
+        <p>
+            A nova era da exploração espacial criada pela NASA,
+            desenvolvida para levar a humanidade novamente à Lua
+            e preparar futuras missões para Marte.
+        </p>
+
+    </header>
+
+    <div class="container">
+
+        <!-- CRIAÇÃO -->
+
+        <section>
+
+            <h2>Criação do Programa</h2>
+
+            <p>
+                O Programa Artemis foi criado pela NASA em 2017
+                como continuação das históricas missões Apollo.
+                O projeto marca o retorno da exploração humana
+                à Lua utilizando tecnologias modernas e sistemas
+                mais avançados de exploração espacial.
+            </p>
+
+            <p>
+                Após mais de 50 anos sem pousos tripulados
+                na Lua, o programa surgiu com o objetivo
+                de construir uma presença humana sustentável
+                fora da Terra.
+            </p>
+
+            <div class="img-box pequena">
+                <img src="/static/lançamento.jpg" alt="Lançamento Artemis">
+            </div>
+
+        </section>
+
+        <!-- NOME -->
+
+        <section>
+
+            <h2>Por que o nome Artemis foi escolhido</h2>
+
+            <p>
+                O nome Artemis vem da mitologia grega.
+                Ártemis era a deusa da Lua, da caça
+                e da natureza, além de irmã gêmea de Apolo.
+            </p>
+
+            <div class="img-box">
+                <img src="/static/foguete.jpg" alt="Foguete Artemis">
+            </div>
+
+            <p>
+                A escolha do nome cria uma ligação direta
+                com as missões Apollo do século XX,
+                responsáveis por levar os primeiros humanos
+                à Lua.
+            </p>
+
+            <p>
+                O programa também simboliza uma nova geração
+                da exploração espacial e representa a missão
+                de levar a primeira mulher à superfície lunar.
+            </p>
+
+        </section>
+
+        <!-- OBJETIVOS -->
+
+        <section>
+
+            <h2>Objetivos do Programa</h2>
+
+            <ul>
+                <li>Levar humanos novamente à Lua</li>
+                <li>Enviar a primeira mulher à Lua</li>
+                <li>Enviar a primeira pessoa negra à Lua</li>
+                <li>Criar bases lunares sustentáveis</li>
+                <li>Desenvolver tecnologias para Marte</li>
+                <li>Expandir a exploração espacial humana</li>
+            </ul>
+
+            <div class="img-box pequena">
+                <img src="/static/visãodanave.jpg" alt="Visão da nave Artemis">
+            </div>
+
+        </section>
+
+        <!-- TRIPULAÇÃO -->
+
+        <section>
+
+            <h2>Tripulação Artemis II</h2>
+
+            <div class="img-box">
+                <img src="/static/tripulantes.jpg" alt="Tripulação Artemis">
+            </div>
+
+            <p>
+                A missão Artemis II será a primeira missão
+                tripulada do programa Artemis.
+            </p>
+
+            <p>
+                A equipe será responsável por orbitar a Lua,
+                testar sistemas da nave Orion e validar
+                tecnologias essenciais para futuras missões
+                de pouso lunar.
+            </p>
+
+            <p>
+                A tripulação é formada por astronautas altamente
+                treinados escolhidos pela NASA para abrir
+                uma nova era da exploração espacial.
+            </p>
+
+        </section>
+
+        <!-- TECNOLOGIAS -->
+
+        <section>
+
+            <h2>Tecnologias Utilizadas</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Foguete SLS</h3>
+
+                    <p>
+                        Um dos foguetes mais poderosos já criados,
+                        responsável por transportar astronautas
+                        e equipamentos ao espaço profundo.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Nave Orion</h3>
+
+                    <p>
+                        Cápsula espacial desenvolvida para missões
+                        de longa duração além da órbita terrestre.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Lunar Gateway</h3>
+
+                    <p>
+                        Estação espacial que ficará em órbita
+                        da Lua para apoiar futuras missões.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MISSÕES -->
+
+        <section>
+
+            <h2>Principais Missões</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Artemis I</h3>
+
+                    <p>
+                        Missão não tripulada que testou
+                        o foguete SLS e a nave Orion
+                        ao redor da Lua.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Artemis II</h3>
+
+                    <p>
+                        Primeira missão tripulada do programa,
+                        responsável por orbitar a Lua.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Artemis III</h3>
+
+                    <p>
+                        Missão planejada para realizar
+                        o retorno humano à superfície lunar.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRAJETÓRIA -->
+
+        <section>
+
+            <h2>Trajetória da Missão</h2>
+
+            <p>
+                O Programa Artemis possui trajetórias
+                cuidadosamente planejadas para permitir
+                viagens seguras até a Lua e futuras missões
+                espaciais mais longas.
+            </p>
+
+            <div class="img-box pequena">
+                <img src="/static/rota.jpg" alt="Rota Artemis">
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+
+        <p>
+            Projeto educacional sobre o Programa Artemis • NASA
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
